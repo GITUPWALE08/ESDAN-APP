@@ -14,7 +14,7 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: #0b2f77;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -25,7 +25,7 @@
 }
 
 .App-link {
-  color: #61dafb;
+  color: #68c9e4;
 }
 
 @keyframes App-logo-spin {
@@ -36,3 +36,45 @@
     transform: rotate(360deg);
   }
 }
+
+/* body{
+  background-color: antiquewhite;
+} */
+
+p{
+  font-size: 20px;
+  font-weight: 500;
+  font-style: monospace;
+  text-align: justify;
+}
+
+h2{
+  text-align: start;
+}
+
+li
+{
+  font-size: medium;
+}
+
+/* .exe
+{
+    text-align: center;
+    align-items: center;
+    font-size: 20px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    padding-top: 150px;
+}
+.bottom
+{
+    display: inline-block;
+    height: 5vh;
+    width: auto;
+    margin-top: "5vh";
+}
+button
+{
+    width: 120px;
+    height: 30px;
+    border-radius: 20px;
+}  */
