@@ -18,15 +18,18 @@ const sections = [
 ];
 
 
-const scrollToSection = (id) => {
-  const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-  }
-};
+
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setSidebarOpen(!sidebarOpen);
+    }
+  };
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const [hoverIndex, setHoverIndex] = useState(null);
@@ -54,7 +57,7 @@ export default function App() {
           transition: "width 1s",
           overflowX: "hidden",
           position: "fixed",
-          height: "100vh",
+          height: "100%",
           top: 0,
           left: 0,
           zIndex: 1000,
@@ -138,13 +141,15 @@ export default function App() {
 
       {/* Main Content */}
 
-      <div className="mb-5 container-fluid"
+      <div className="mb-1 container-fluid"
         onClick={sidebarOpen ? toggleSidebar: console.log("trying")  }
 
         style={{
           marginLeft: sidebarWidth(),
           paddingLeft: "5%",
+          boxSizing: "border-box",
           flexGrow: 1,
+          flexWrap: "wrap",
           transition: "margin-left 0.8s",
           maxWidth: `calc(100vw - ${sidebarWidth()}px)`,
         }}
@@ -152,7 +157,7 @@ export default function App() {
         
         {/* Sections */}
 
-        <section className="mb-5 container-fluid py-4 bg-success" 
+        <section className="mb-5 container-fluid bg-success" 
           style={{
             display: "flex", 
             textAlign: "center",
@@ -164,7 +169,20 @@ export default function App() {
             borderRadius: "20px"
           }}
         >
-          <div className="ms-0 container py-4 " style={{ flex : 1, alignSelf: "start" }}>
+          <div class="d-flex p-0" style={{height: "20vh"}}>
+            <div class="flex-shrink-0 ms-0 ps-0">
+              <img src={noBG} alt="ESDAN" class="h-100 w-auto d-block" style={{borderRadius: "20px"}}/>
+            </div>
+
+            
+            <div class="flex-grow-1 p-4 d-flex align-items-center">
+              <h2 class="mb-0" style={{fontSize: "clamp(1.5rem, 5vw, 3rem)",}}>
+                <b>ECONOMIC AND SOCIAL DEVELOPMENT AMBASSADORS OF NIGERIA</b>
+              </h2>
+            </div>
+          </div>
+
+          {/* <div className="ms-0 container py-0 " style={{ flex : 1, alignSelf: "start" }}>
             <img
               src = {noBG}
               alt="Esdan Logo"
@@ -178,7 +196,15 @@ export default function App() {
             />
           </div>
 
-          <div style={{ flex : 1,alignSelf: "center", width: "35vw", marginLeft: "0px", marginRight: "20vw"}}><h2><b>ECONOMIC AND SOCIAL DEVELOPMENT AMBASSADORS OF NIGERIA</b></h2> </div>
+          <div 
+            style={{
+               flex : 1,
+               alignSelf: "center", 
+               width: "35vw", 
+               marginLeft: "0px", 
+               marginRight: "20vw",
+               fontSize: "clamp(1.5rem, 5vw, 3rem)",
+            }}><h2><b>ECONOMIC AND SOCIAL DEVELOPMENT AMBASSADORS OF NIGERIA</b></h2> </div> */}
 
         </section>
 
@@ -251,44 +277,45 @@ export default function App() {
             className="mb-3 img-fluid rounded-3"
           /> */}
           <p>
-            <div className="mb-5 container py-4 " style = {{ display: "flex" }}>
-              <div div className="mt-5 me-5" style={{flex: 1}}>
-                <h3> Our Mission</h3>
-                To contribute effectively to economic and social development programmes and projects across Nigeria — initiatives that enhance living standards, promote inclusive growth, and foster sustainable prosperity.
-              </div>
-              <div style={{flex: 1}}>
-                <img
-                  src={images.farmer}
-                  alt="Economic and Social Image of Africa and Nigeria"
-                  className="mb-3 img-fluid card-img-top rounded-3"
-                />
+            <div className="mb-5 container-fluid py-4">
+              <div className="row">
+                <div div className="mt-5 col-12 col-md-6 mb-3">
+                  <h3> Our Mission</h3>
+                  To contribute effectively to economic and social development programmes and projects across Nigeria — initiatives that enhance living standards, promote inclusive growth, and foster sustainable prosperity.
+                </div>
+                <div className="col-12 col-md-6 mb-3">
+                  <img
+                    src={images.farmer}
+                    alt="Economic and Social Image of Africa and Nigeria"
+                    className="mb-3 img-fluid card-img-top rounded-3"
+                  />
+                </div>
               </div>
             </div>     
 
 
             
-            <div className="mb-5 container py-4" style = {{ display: "flex" }}>
-              <div className="mt-5 me-5"  
-              style={{
-                flex: 1,
-              }}>
-                <h3> OUR VISION</h3>
-                To design and implement socioeconomic development plans that strengthen social cohesion and accelerate national development across multiple sectors, including:
-                <ul className="mt-5">
-                  <li>Agriculture and Food Security</li>
-                  <li>Education and Human Capital Development</li>
-                  <li>Transportation and Logistics Innovation</li>
-                  <li>Industrialization and Manufacturing</li>
-                  <li>Security and Peacebuilding</li>
-                </ul>
-              </div>
-            
-              <div className="mt-5" style={{flex: 1}}>
-                <img
-                  src={images.image1}
-                  alt="Economic and Social Image of Africa and Nigeria"
-                  className="mb-3 img-fluid card-img-top rounded-3"
-                />
+            <div className="mb-5 container-fluid py-4">
+              <div className="row">
+                <div className="mt-5 col-12 col-md-6 mb-3">
+                  <h3> OUR VISION</h3>
+                  To design and implement socioeconomic development plans that strengthen social cohesion and accelerate national development across multiple sectors, including:
+                  <ul className="mt-5">
+                    <li>Agriculture and Food Security</li>
+                    <li>Education and Human Capital Development</li>
+                    <li>Transportation and Logistics Innovation</li>
+                    <li>Industrialization and Manufacturing</li>
+                    <li>Security and Peacebuilding</li>
+                  </ul>
+                </div>
+              
+                <div className="mt-5 col-12 col-md-6 mb-3">
+                  <img
+                    src={images.image1}
+                    alt="Economic and Social Image of Africa and Nigeria"
+                    className="mb-3 img-fluid card-img-top rounded-3"
+                  />
+                </div>
               </div>
             </div>
             
@@ -322,33 +349,34 @@ export default function App() {
 
               <li className="mt-5 mb-5">
                 <h3 className="mb-1">Agricultural Value Chain Development</h3>
-                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
-                  <div className="mt-5" style={{flex: 1}}>
-                    <img
-                      src={images.image1}
-                      alt="Economic and Social Image of Africa and Nigeria"
-                      className="mb-3 img-fluid card-img-top rounded-3"
-                    />
-                  </div>
 
-                  <div className="mt-5 ms-5" style={{flex: 1}}>
-                    
+                <div className="mb-5 container-fluid py-4">
+                  <div className="row">
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <img
+                        src={images.image1}
+                        alt="Economic and Social Image of Africa and Nigeria"
+                        className="mb-3 img-fluid card-img-top rounded-3"
+                      />
+                    </div>
 
-                    <p>
-                      Agriculture is the lifeline of Nigeria’s economy, employing millions and providing the foundation for food security and industrial growth.
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <p>
+                        Agriculture is the lifeline of Nigeria’s economy, employing millions and providing the foundation for food security and industrial growth.
 
-                      ESDAN’s agricultural initiatives aim to modernize the sector by promoting productivity, sustainability, and profitability across the entire value chain — from farm to factory to market.
-                    </p>
+                        ESDAN’s agricultural initiatives aim to modernize the sector by promoting productivity, sustainability, and profitability across the entire value chain — from farm to factory to market.
+                      </p>
 
-                    <p>
-                      <ul>
-                        <p>Key Focus Areas:</p>
-                        <li>Livestock Development: Animal breeding, meat and milk production, feed manufacturing (pasturing, pellet feeds), and leather processing.</li>
-                        <li>Crop Production: Commercial farming, raw material supply for manufacturing, and food processing.</li>
-                        <li>Agro-industrial Integration: Establishment of processing plants that reduce waste and increase value addition.</li>
-                        <li>Food Hubs and Distribution Centers: Establishment of regional “one-stop” markets designed to serve as modern trading and logistics centers.</li>
-                      </ul>
-                    </p>
+                      <p>
+                        <ul>
+                          <p>Key Focus Areas:</p>
+                          <li>Livestock Development: Animal breeding, meat and milk production, feed manufacturing (pasturing, pellet feeds), and leather processing.</li>
+                          <li>Crop Production: Commercial farming, raw material supply for manufacturing, and food processing.</li>
+                          <li>Agro-industrial Integration: Establishment of processing plants that reduce waste and increase value addition.</li>
+                          <li>Food Hubs and Distribution Centers: Establishment of regional “one-stop” markets designed to serve as modern trading and logistics centers.</li>
+                        </ul>
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -375,32 +403,34 @@ export default function App() {
                 <h3 className="mb-1">Educational Reform and Human Capital Development</h3>
               
 
-                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
-                  <div className="me-5 mt-5" style={{flex: 1}}>
-                    <p>
-                      Education is the heartbeat of any progressive society.
-                      ESDAN is determined to reshape Nigeria’s educational landscape by integrating technology, innovation, and entrepreneurship training into the learning process.
-                    </p>
+                <div className="mb-5 container-fluid py-4">
+                  <div className="row">
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <p>
+                        Education is the heartbeat of any progressive society.
+                        ESDAN is determined to reshape Nigeria’s educational landscape by integrating technology, innovation, and entrepreneurship training into the learning process.
+                      </p>
 
-                    <p>
-                      <ul className="mt-5">
-                        <h4>Our educational programs aim to:</h4>
-                        <li className="mt-5">Partner with institutions to transfer global knowledge and innovation to Nigerian youth.</li>
-                        <li className="mt-5">Equip students with skills relevant to the digital economy.</li>
-                        <li className="mt-5">Support vocational and technical training to reduce unemployment.</li>
-                        <li className="mt-5"  >Build innovation hubs and research centers across Nigeria.</li>
+                      <p>
+                        <ul className="mt-5">
+                          <h4>Our educational programs aim to:</h4>
+                          <li className="mt-5">Partner with institutions to transfer global knowledge and innovation to Nigerian youth.</li>
+                          <li className="mt-5">Equip students with skills relevant to the digital economy.</li>
+                          <li className="mt-5">Support vocational and technical training to reduce unemployment.</li>
+                          <li className="mt-5"  >Build innovation hubs and research centers across Nigeria.</li>
 
-                        <p className="mt-5">By investing in people, we are building the foundation for sustainable national development.</p>
-                      </ul>
-                    </p>
-                  </div>
+                          <p className="mt-5">By investing in people, we are building the foundation for sustainable national development.</p>
+                        </ul>
+                      </p>
+                    </div>
 
-                  <div className="" style={{flex: 1}}>
-                    <img
-                      src={images.tech3}
-                      alt="Economic and Social Image of Africa and Nigeria"
-                      className="mb-3 img-fluid card-img-top rounded-3"
-                    />
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <img
+                        src={images.tech3}
+                        alt="Economic and Social Image of Africa and Nigeria"
+                        className="mb-3 img-fluid card-img-top rounded-3"
+                      />
+                    </div>
                   </div>
                 </div>
               </li>
@@ -408,31 +438,33 @@ export default function App() {
               <li className="mt-5 mb-5">
                 <h3 className="mb-1">Industrial Development</h3>
 
-                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
-                  <div className="me-5 mt-5" style={{flex: 1}}>
-                    <p>
-                      Through its agricultural and transportation initiatives, ESDAN aims to fuel Nigeria’s industrial renaissance.
-                      Our projects will promote local manufacturing, industrial clustering, and value chain integration.
-                    </p>
-                    
-                    <p>
-                      <ul>
-                      Key focus areas include:
-                      <li>Establishment of agro-industrial parks.</li>
-                      <li>Development of auto assembly and component manufacturing plants.</li>
-                      <li>Promotion of SMEs in food, textile, and machinery sectors.</li>
-                      <li>Encouragement of sustainable energy use in industrial operations.</li>
-                      </ul>
-                    </p>
+                <div className="mb-5 container-fluid py-4">
+                  <div className="row">
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <p>
+                        Through its agricultural and transportation initiatives, ESDAN aims to fuel Nigeria’s industrial renaissance.
+                        Our projects will promote local manufacturing, industrial clustering, and value chain integration.
+                      </p>
+                      
+                      <p>
+                        <ul>
+                        Key focus areas include:
+                        <li>Establishment of agro-industrial parks.</li>
+                        <li>Development of auto assembly and component manufacturing plants.</li>
+                        <li>Promotion of SMEs in food, textile, and machinery sectors.</li>
+                        <li>Encouragement of sustainable energy use in industrial operations.</li>
+                        </ul>
+                      </p>
 
-                  </div>
+                    </div>
                 
-                  <div className="" style={{flex: 1}}>
-                    <img
-                      src={images.tech5}
-                      alt="Economic and Social Image of Africa and Nigeria"
-                      className="mb-3 img-fluid card-img-top rounded-3"
-                    />
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <img
+                        src={images.tech5}
+                        alt="Economic and Social Image of Africa and Nigeria"
+                        className="mb-3 img-fluid card-img-top rounded-3"
+                      />
+                    </div>
                   </div>
                 </div>
                 <p>
@@ -444,31 +476,33 @@ export default function App() {
               <li>
                 <h3 className="mb-1">Security and Peace Initiatives</h3>
 
-                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
-                  <div className="me-5 mt-5" style={{flex: 1}}>
-                    <p>
-                      No nation can develop amidst insecurity.
-                      ESDAN integrates peacebuilding and community security programs into its development agenda, emphasizing collaboration with traditional institutions, security agencies, and youth organizations.
+                <div className="mb-5 container-fluid py-4">
+                  <div className="row">
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <p>
+                        No nation can develop amidst insecurity.
+                        ESDAN integrates peacebuilding and community security programs into its development agenda, emphasizing collaboration with traditional institutions, security agencies, and youth organizations.
 
-                      Our initiatives focus on:
-                    </p>
+                        Our initiatives focus on:
+                      </p>
 
-                    <p>
-                      <ul>
-                        <li>Conflict prevention and dialogue facilitation.</li>
-                        <li>Youth rehabilitation and engagement in peace projects.</li>
-                        <li>Socioeconomic inclusion as a tool for security.</li>
-                        <li>Promoting peace education and tolerance across communities.</li>
-                      </ul>
-                    </p>
-                  </div>
+                      <p>
+                        <ul>
+                          <li>Conflict prevention and dialogue facilitation.</li>
+                          <li>Youth rehabilitation and engagement in peace projects.</li>
+                          <li>Socioeconomic inclusion as a tool for security.</li>
+                          <li>Promoting peace education and tolerance across communities.</li>
+                        </ul>
+                      </p>
+                    </div>
 
-                  <div className="" style={{flex: 1}}>
-                    <img
-                      src={images.tech4}
-                      alt="Economic and Social Image of Africa and Nigeria"
-                      className="mb-3 img-fluid card-img-top rounded-3"
-                    />
+                    <div className="mt-5 mcol-12 col-md-6 mb-3">
+                      <img
+                        src={images.tech4}
+                        alt="Economic and Social Image of Africa and Nigeria"
+                        className="mb-3 img-fluid card-img-top rounded-3"
+                      />
+                    </div>
                   </div>
                 </div>
               </li>
@@ -490,34 +524,36 @@ export default function App() {
 
         <section id="liaisons" className="mb-5 container-fluid py-4">
           <h2>Liaison Partners</h2>
-          <div className="mb-5 container py-4" style = {{ display: "flex" }}>
-              <div className="me-5 mt-5" style={{flex: 1}}>
-                <p>
-                  Strategic Partnerships and Collaborations
+          <div className="mb-5 container-fluid py-4">
+              <div className="row">
+                <div div className="mt-5 col-12 col-md-6 mb-3">
+                  <p>
+                    Strategic Partnerships and Collaborations
 
-                  ESDAN works closely with national and international partners to ensure project success.
+                    ESDAN works closely with national and international partners to ensure project success.
 
-                  Our current and prospective partners include:
-                  <ul>
-                    <li>Oyo State College of Agriculture and Technology</li>
-                    <li>Federal Institute of Industrial Research (FIIRO), Oshodi</li>
-                    <li>International Institute of Tropical Agriculture (IITA)</li>
-                    <li>Miyetti Allah Kauta Hore Fulani Socio-Cultural Association</li>
-                    <li>Isolfad International Company Limited</li>
-                    <li>Demy Tee Ventures</li>
-                    <li>Artee Group (SPAR)</li>
-                    <li>Farming in Africa</li>
-                    <li>Globacom Limited</li>
-                  </ul>
-                  </p>
-                </div>
+                    Our current and prospective partners include:
+                    <ul>
+                      <li>Oyo State College of Agriculture and Technology</li>
+                      <li>Federal Institute of Industrial Research (FIIRO), Oshodi</li>
+                      <li>International Institute of Tropical Agriculture (IITA)</li>
+                      <li>Miyetti Allah Kauta Hore Fulani Socio-Cultural Association</li>
+                      <li>Isolfad International Company Limited</li>
+                      <li>Demy Tee Ventures</li>
+                      <li>Artee Group (SPAR)</li>
+                      <li>Farming in Africa</li>
+                      <li>Globacom Limited</li>
+                    </ul>
+                    </p>
+                  </div>
 
-                <div className="" style={{flex: 1}}>
-                  <img
-                    src={images.tech4}
-                    alt="Economic and Social Image of Africa and Nigeria"
-                    className="mb-3 img-fluid card-img-top rounded-3"
-                  />
+                  <div div className="mt-5 col-12 col-md-6 mb-3">
+                    <img
+                      src={images.tech4}
+                      alt="Economic and Social Image of Africa and Nigeria"
+                      className="mb-3 img-fluid card-img-top rounded-3"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -556,8 +592,8 @@ export default function App() {
                     borderRadius: "20px",
                   }}
                 />
-                <h3>Ethel Davis</h3>
-                <h5>Managing Director (Sales)</h5>
+                <h3>Dr. Prince Ademola Yisau Adegoke</h3>
+                <h5>Chairman / CEO</h5>
             </div>
 
             <div className="bottom">
@@ -573,8 +609,8 @@ export default function App() {
                     borderRadius: "20px",
                   }}
                 />
-                <h3>Rodney Cooper</h3>
-                <h5>Creative Art Director (Project)</h5>
+                <h3>Dr. Temitope Ademola Afolabi</h3>
+                <h5>Head, Agric Revolution</h5>
             </div>
 
             <div className="bottom">
@@ -590,8 +626,8 @@ export default function App() {
                     borderRadius: "20px",
                   }}
                 />
-                <h3>Dora Walker</h3>
-                <h5>Senior Core Developer</h5>
+                <h3>Engr. SO Lawal</h3>
+                <h5>Technical Advisorr</h5>
             </div>
 
             <div className="bottom">
@@ -607,18 +643,18 @@ export default function App() {
                     borderRadius: "20px",
                   }}
                 />
-                <h3>Lena Keller</h3>
-                <h5>Creative Content Developer</h5>
+                <h3>Comr. Adegoke Adewale </h3>
+                <h5>Lead Developer (IT) </h5>
             </div>
           </div>
         </section>
 
         {/* Footer */}
-        <footer className="border-top mt-5 bg-success container-fluid py-4" 
+        <footer className="border-top mt-5 bg-success container-fluid py-2" 
         style={{maxWidth: `calc(100vw - ${sidebarWidth()}px)`,
                 //margin: sidebarWidth(),
                 paddingLeft: "20px",
-                height: "25vh",
+                maxHeight: "25vh",
                 borderRadius: "3vh"
         }}>
           <h3>Contact Info</h3>
@@ -633,11 +669,14 @@ export default function App() {
                     alignItems: "center",
                     borderRadius: "20px",
                   }}
-                />Email: info@company.com</p>
+                />
+                <a 
+                  class="text-decoration-none text-reset"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=example@domain.com&su=New%20Contact&body=Name%3A%20%0AContact%20info%3A%20%0A%0AEnquiry:%2C%0A" target="_blank" rel="noopener">Email: info@company.com </a></p>
           <p><img 
                   src={images.WhatsApp} 
                   alt="Economic and Social Image of Africa and Nigeria"
-                  className="mb-3 img-fluid card-img-top rounded-3"
+                  className="mb-2 img-fluid card-img-top rounded-3"
                    style={{
                     height: "3vh",
                     width: "auto",
@@ -646,10 +685,11 @@ export default function App() {
                     borderRadius: "20px",
                   }}
                 />Phone: +123 456 7890</p>
-          <p><img 
+          <p>
+            {/* <img 
                   src={images.Gmail} 
                   alt="Economic and Social Image of Africa and Nigeria"
-                  className="mb-3 img-fluid card-img-top rounded-3"
+                  className="mb-2 img-fluid card-img-top rounded-3"
                    style={{
                     height: "3vh",
                     width: "auto",
@@ -657,7 +697,8 @@ export default function App() {
                     alignItems: "center",
                     borderRadius: "20px",
                   }}
-                />Address: 123 Company St, City, Country</p>
+                /> */}
+                Address: 123 Company St, City, Country</p>
         </footer>
       </div>
 
