@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/ESDAN-APP/static/css/main.bfbacb3e.css",
-    "main.js": "/ESDAN-APP/static/js/main.9afa4439.js",
+    "main.js": "/ESDAN-APP/static/js/main.266a82a6.js",
     "static/js/453.a06e1e98.chunk.js": "/ESDAN-APP/static/js/453.a06e1e98.chunk.js",
     "static/media/adi-goldstein-EUsVwEOsblE-unsplash.jpg": "/ESDAN-APP/static/media/adi-goldstein-EUsVwEOsblE-unsplash.b16cfc22fcde2f19ed69.jpg",
     "static/media/tech4.jpg": "/ESDAN-APP/static/media/tech4.5b356b6cabba96ef4080.jpg",
@@ -25,11 +25,11 @@
     "static/media/image1.jpeg": "/ESDAN-APP/static/media/image1.39f5d819b82e49904324.jpeg",
     "index.html": "/ESDAN-APP/index.html",
     "main.bfbacb3e.css.map": "/ESDAN-APP/static/css/main.bfbacb3e.css.map",
-    "main.9afa4439.js.map": "/ESDAN-APP/static/js/main.9afa4439.js.map",
+    "main.266a82a6.js.map": "/ESDAN-APP/static/js/main.266a82a6.js.map",
     "453.a06e1e98.chunk.js.map": "/ESDAN-APP/static/js/453.a06e1e98.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.bfbacb3e.css",
-    "static/js/main.9afa4439.js"
+    "static/js/main.266a82a6.js"
   ]
 }
