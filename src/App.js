@@ -64,7 +64,7 @@ export default function App() {
       >
         <div className="d-flex flex-column align-items-center py-3">
           <button
-            className="btn btn-outline-primary mb-3"
+            className="btn btn-outline-success mb-3"
             onClick={toggleSidebar}
             aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
             style={{
@@ -138,11 +138,12 @@ export default function App() {
 
       {/* Main Content */}
 
-      <div className="mb-5 container py-5"
+      <div className="mb-5 container-fluid"
+        onClick={sidebarOpen ? toggleSidebar: console.log("trying")  }
 
         style={{
           marginLeft: sidebarWidth(),
-          padding: "5rem",
+          paddingLeft: "5%",
           flexGrow: 1,
           transition: "margin-left 0.8s",
           maxWidth: `calc(100vw - ${sidebarWidth()}px)`,
@@ -151,7 +152,7 @@ export default function App() {
         
         {/* Sections */}
 
-        <section className="mb-5 container py-4 bg-success" 
+        <section className="mb-5 container-fluid py-4 bg-success" 
           style={{
             display: "flex", 
             textAlign: "center",
@@ -183,7 +184,7 @@ export default function App() {
 
         
 
-        <section id="about" className="mb-5 container py-4">
+        <section id="about" className="mb-5 container-fluid py-4">
           <h2 class="text-start">About the Company</h2>
           <div className="mb-5 mt-5 container py-4" style={{ display: 'flex' }}>
 
@@ -216,7 +217,7 @@ export default function App() {
           </p>
         </section>
 
-        <section id="objectives" className="mb-5 container py-4">
+        <section id="objectives" className="mb-5 containerfluid py-4" style={{paddingLeft: "2%"}}>
           <h2 class="text-start">The Objectives</h2>
           <p>
             <h4>Our Core Philosophy</h4>
@@ -241,7 +242,7 @@ export default function App() {
           </p>
         </section>
 
-        <section id="mission" className="mb-5 container py-4">
+        <section id="mission" className="mb-5 container-fluid py-4">
           <h2>Missions and Vision</h2>
 
           {/* <img
@@ -294,7 +295,7 @@ export default function App() {
           </p>
         </section>
 
-        <section id="membership" className="mb-5 container py-4">
+        <section id="membership" className="mb-5 container-fluid py-4">
           <h2>Membership and Eligibility</h2>
           <p>
             ESDAN welcomes individuals and organizations who share our belief in progress, innovation, and inclusive development.
@@ -311,7 +312,7 @@ export default function App() {
           </p>
         </section>
 
-        <section id="targets" className="mb-5 container py-4">
+        <section id="targets" className="mb-5 container-fluid py-4">
           <h2>Our Strategic Development Projects</h2>
           <p>
             ESDAN’s development agenda is structured around five major focus areas, designed to stimulate growth, generate employment, and foster long-term national resilience.
@@ -321,7 +322,7 @@ export default function App() {
 
               <li className="mt-5 mb-5">
                 <h3 className="mb-1">Agricultural Value Chain Development</h3>
-                <div className="mb-5 container py-4" style = {{ display: "flex" }}>
+                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
                   <div className="mt-5" style={{flex: 1}}>
                     <img
                       src={images.image1}
@@ -338,29 +339,34 @@ export default function App() {
 
                       ESDAN’s agricultural initiatives aim to modernize the sector by promoting productivity, sustainability, and profitability across the entire value chain — from farm to factory to market.
                     </p>
-                    <ul>
-                      <p>Key Focus Areas:</p>
-                      <li>Livestock Development: Animal breeding, meat and milk production, feed manufacturing (pasturing, pellet feeds), and leather processing.</li>
-                      <li>Crop Production: Commercial farming, raw material supply for manufacturing, and food processing.</li>
-                      <li>Agro-industrial Integration: Establishment of processing plants that reduce waste and increase value addition.</li>
-                      <li>Food Hubs and Distribution Centers: Establishment of regional “one-stop” markets designed to serve as modern trading and logistics centers.</li>
-                    </ul>
+
+                    <p>
+                      <ul>
+                        <p>Key Focus Areas:</p>
+                        <li>Livestock Development: Animal breeding, meat and milk production, feed manufacturing (pasturing, pellet feeds), and leather processing.</li>
+                        <li>Crop Production: Commercial farming, raw material supply for manufacturing, and food processing.</li>
+                        <li>Agro-industrial Integration: Establishment of processing plants that reduce waste and increase value addition.</li>
+                        <li>Food Hubs and Distribution Centers: Establishment of regional “one-stop” markets designed to serve as modern trading and logistics centers.</li>
+                      </ul>
+                    </p>
                   </div>
                 </div>
 
-                <ul>
-                  <p>Target Locations:</p>
-                  <li>South West Nigeria: Akinyele, Ibadan Toll Gate, Shagamu, Ojodu, Sango Ota, Panseke/MKO Stadium, Ikorodu, Ojota/Ketu, Epe, Ajah, Surulere</li>
-                  <li>South-South: Port Harcourt</li>
-                  <li>North Central: Abuja</li>
-                  <li>Each hub will include:</li>
-                  <li>Mechanic Village</li>
-                  <li>Transport Terminals</li>
-                  <li>Major Food Market</li>
-                  <li>Household Goods Market</li>
-                  <li>Recreational Center</li>
-                  <li>Canteen & Guest House</li>
-                </ul>
+                <p>
+                  <ul>
+                    <p>Target Locations:</p>
+                    <li>South West Nigeria: Akinyele, Ibadan Toll Gate, Shagamu, Ojodu, Sango Ota, Panseke/MKO Stadium, Ikorodu, Ojota/Ketu, Epe, Ajah, Surulere</li>
+                    <li>South-South: Port Harcourt</li>
+                    <li>North Central: Abuja</li>
+                    <li>Each hub will include:</li>
+                    <li>Mechanic Village</li>
+                    <li>Transport Terminals</li>
+                    <li>Major Food Market</li>
+                    <li>Household Goods Market</li>
+                    <li>Recreational Center</li>
+                    <li>Canteen & Guest House</li>
+                  </ul>
+                </p>
                 
                 <p>These hubs will create thousands of jobs, improve food accessibility, and stimulate regional economic growth.</p>
               </li>
@@ -369,22 +375,24 @@ export default function App() {
                 <h3 className="mb-1">Educational Reform and Human Capital Development</h3>
               
 
-                <div className="mb-5 container py-4" style = {{ display: "flex" }}>
+                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
                   <div className="me-5 mt-5" style={{flex: 1}}>
                     <p>
                       Education is the heartbeat of any progressive society.
                       ESDAN is determined to reshape Nigeria’s educational landscape by integrating technology, innovation, and entrepreneurship training into the learning process.
                     </p>
 
-                    <ul className="mt-5">
-                      <h4>Our educational programs aim to:</h4>
-                      <li className="mt-5">Partner with institutions to transfer global knowledge and innovation to Nigerian youth.</li>
-                      <li className="mt-5">Equip students with skills relevant to the digital economy.</li>
-                      <li className="mt-5">Support vocational and technical training to reduce unemployment.</li>
-                      <li className="mt-5"  >Build innovation hubs and research centers across Nigeria.</li>
+                    <p>
+                      <ul className="mt-5">
+                        <h4>Our educational programs aim to:</h4>
+                        <li className="mt-5">Partner with institutions to transfer global knowledge and innovation to Nigerian youth.</li>
+                        <li className="mt-5">Equip students with skills relevant to the digital economy.</li>
+                        <li className="mt-5">Support vocational and technical training to reduce unemployment.</li>
+                        <li className="mt-5"  >Build innovation hubs and research centers across Nigeria.</li>
 
-                      <p className="mt-5">By investing in people, we are building the foundation for sustainable national development.</p>
-                    </ul>
+                        <p className="mt-5">By investing in people, we are building the foundation for sustainable national development.</p>
+                      </ul>
+                    </p>
                   </div>
 
                   <div className="" style={{flex: 1}}>
@@ -400,20 +408,23 @@ export default function App() {
               <li className="mt-5 mb-5">
                 <h3 className="mb-1">Industrial Development</h3>
 
-                <div className="mb-5 container py-4" style = {{ display: "flex" }}>
+                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
                   <div className="me-5 mt-5" style={{flex: 1}}>
                     <p>
                       Through its agricultural and transportation initiatives, ESDAN aims to fuel Nigeria’s industrial renaissance.
                       Our projects will promote local manufacturing, industrial clustering, and value chain integration.
                     </p>
-
-                    <ul>
+                    
+                    <p>
+                      <ul>
                       Key focus areas include:
                       <li>Establishment of agro-industrial parks.</li>
                       <li>Development of auto assembly and component manufacturing plants.</li>
                       <li>Promotion of SMEs in food, textile, and machinery sectors.</li>
                       <li>Encouragement of sustainable energy use in industrial operations.</li>
-                    </ul>
+                      </ul>
+                    </p>
+
                   </div>
                 
                   <div className="" style={{flex: 1}}>
@@ -433,7 +444,7 @@ export default function App() {
               <li>
                 <h3 className="mb-1">Security and Peace Initiatives</h3>
 
-                <div className="mb-5 container py-4" style = {{ display: "flex" }}>
+                <div className="mb-5 container-fluid py-4" style = {{ display: "flex" }}>
                   <div className="me-5 mt-5" style={{flex: 1}}>
                     <p>
                       No nation can develop amidst insecurity.
@@ -441,12 +452,15 @@ export default function App() {
 
                       Our initiatives focus on:
                     </p>
-                    <ul>
-                      <li>Conflict prevention and dialogue facilitation.</li>
-                      <li>Youth rehabilitation and engagement in peace projects.</li>
-                      <li>Socioeconomic inclusion as a tool for security.</li>
-                      <li>Promoting peace education and tolerance across communities.</li>
-                    </ul>
+
+                    <p>
+                      <ul>
+                        <li>Conflict prevention and dialogue facilitation.</li>
+                        <li>Youth rehabilitation and engagement in peace projects.</li>
+                        <li>Socioeconomic inclusion as a tool for security.</li>
+                        <li>Promoting peace education and tolerance across communities.</li>
+                      </ul>
+                    </p>
                   </div>
 
                   <div className="" style={{flex: 1}}>
@@ -474,7 +488,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="liaisons" className="mb-5 container py-4">
+        <section id="liaisons" className="mb-5 container-fluid py-4">
           <h2>Liaison Partners</h2>
           <div className="mb-5 container py-4" style = {{ display: "flex" }}>
               <div className="me-5 mt-5" style={{flex: 1}}>
@@ -512,8 +526,8 @@ export default function App() {
           </p>
         </section>
 
-        <section id="executives" className="mb-5 container py-4"  style={{justifyItems: "center", textAlign: "center"}}>
-          <h1>Meet Our Executives</h1>
+        <section id="executives" className="mb-5 container-fluid py-4">
+          <h1 className="mb-5">Meet Our Executives</h1>
 
           {/* <div style={{flex: 1}}>
                 <img
@@ -524,10 +538,10 @@ export default function App() {
                 />
           </div> */}
 
-          <div className="exe">
-            <div id="head">
+          <div className="exe" style={{justifyItems: "center", textAlign: "center", marginTop: "50px"}}>
+            {/* <div id="head">
                 <h4>Who are extremely in love with eco freindly system.</h4>
-            </div>
+            </div> */}
 
             <div className="bottom">
                 <img 
@@ -600,21 +614,55 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="border-top mt-5 bg-success" 
+        <footer className="border-top mt-5 bg-success container-fluid py-4" 
         style={{maxWidth: `calc(100vw - ${sidebarWidth()}px)`,
                 //margin: sidebarWidth(),
                 paddingLeft: "20px",
                 height: "25vh",
+                borderRadius: "3vh"
         }}>
-          <h5>Contact Info</h5>
-          <p>Email: info@company.com</p>
-          <p>Phone: +123 456 7890</p>
-          <p>Address: 123 Company St, City, Country</p>
+          <h3>Contact Info</h3>
+          <p><img 
+                  src={images.Gmail} 
+                  alt="Economic and Social Image of Africa and Nigeria"
+                  className="mb-3 img-fluid card-img-top rounded-3"
+                   style={{
+                    height: "3vh",
+                    width: "auto",
+                    alignSelf: "center",
+                    alignItems: "center",
+                    borderRadius: "20px",
+                  }}
+                />Email: info@company.com</p>
+          <p><img 
+                  src={images.WhatsApp} 
+                  alt="Economic and Social Image of Africa and Nigeria"
+                  className="mb-3 img-fluid card-img-top rounded-3"
+                   style={{
+                    height: "3vh",
+                    width: "auto",
+                    alignSelf: "center",
+                    alignItems: "center",
+                    borderRadius: "20px",
+                  }}
+                />Phone: +123 456 7890</p>
+          <p><img 
+                  src={images.Gmail} 
+                  alt="Economic and Social Image of Africa and Nigeria"
+                  className="mb-3 img-fluid card-img-top rounded-3"
+                   style={{
+                    height: "3vh",
+                    width: "auto",
+                    alignSelf: "center",
+                    alignItems: "center",
+                    borderRadius: "20px",
+                  }}
+                />Address: 123 Company St, City, Country</p>
         </footer>
       </div>
 
       {/* Back to Top Button */}
-      <button
+      <button className="bg-success"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         style={{
           position: "fixed",
@@ -634,7 +682,7 @@ export default function App() {
         aria-label="Back to the top"
       >
         ↑
-        <div style={{ fontSize: "10px", color: "#fff", fontWeight: "medium", }}>back to the top</div>
+        <div style={{ fontSize: "20px", color: "#207a4dff", fontWeight: "medium", }}>top</div>
       </button>
     </div>
   );
