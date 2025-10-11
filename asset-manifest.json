@@ -1,14 +1,17 @@
 {
   "files": {
     "main.css": "/ESDAN-APP/static/css/main.bfbacb3e.css",
-    "main.js": "/ESDAN-APP/static/js/main.22608607.js",
+    "main.js": "/ESDAN-APP/static/js/main.9afa4439.js",
     "static/js/453.a06e1e98.chunk.js": "/ESDAN-APP/static/js/453.a06e1e98.chunk.js",
     "static/media/adi-goldstein-EUsVwEOsblE-unsplash.jpg": "/ESDAN-APP/static/media/adi-goldstein-EUsVwEOsblE-unsplash.b16cfc22fcde2f19ed69.jpg",
     "static/media/tech4.jpg": "/ESDAN-APP/static/media/tech4.5b356b6cabba96ef4080.jpg",
     "static/media/tech5.jpg": "/ESDAN-APP/static/media/tech5.7961be956231c72c5d3b.jpg",
     "static/media/tech2.jpg": "/ESDAN-APP/static/media/tech2.73dfb6ff37786f8ae924.jpg",
     "static/media/tech3.jpg": "/ESDAN-APP/static/media/tech3.5303a1bcb60e6fc7ef1c.jpg",
+    "static/media/WhatsApp.png": "/ESDAN-APP/static/media/WhatsApp.fd5a85d4ecf2c55cbbb4.png",
     "static/media/Main_logo.png": "/ESDAN-APP/static/media/Main_logo.937b80654fdfe709c9d5.png",
+    "static/media/phone.png": "/ESDAN-APP/static/media/phone.8335e523c06ccd7218d4.png",
+    "static/media/Gmail.png": "/ESDAN-APP/static/media/Gmail.8c5a9700de20e8eb4668.png",
     "static/media/ImprovedNoBg.png": "/ESDAN-APP/static/media/ImprovedNoBg.9e6c0540925635bb212a.png",
     "static/media/farmer.jpg": "/ESDAN-APP/static/media/farmer.066a6a47ca9cca646546.jpg",
     "static/media/img1.jpg": "/ESDAN-APP/static/media/img1.8c173925c1e062b4f20d.jpg",
@@ -22,11 +25,11 @@
     "static/media/image1.jpeg": "/ESDAN-APP/static/media/image1.39f5d819b82e49904324.jpeg",
     "index.html": "/ESDAN-APP/index.html",
     "main.bfbacb3e.css.map": "/ESDAN-APP/static/css/main.bfbacb3e.css.map",
-    "main.22608607.js.map": "/ESDAN-APP/static/js/main.22608607.js.map",
+    "main.9afa4439.js.map": "/ESDAN-APP/static/js/main.9afa4439.js.map",
     "453.a06e1e98.chunk.js.map": "/ESDAN-APP/static/js/453.a06e1e98.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.bfbacb3e.css",
-    "static/js/main.22608607.js"
+    "static/js/main.9afa4439.js"
   ]
 }
