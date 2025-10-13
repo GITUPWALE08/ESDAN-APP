@@ -176,7 +176,7 @@ export default function App() {
 
             
             <div class="flex-grow-1 p-1 d-flex align-items-start">
-              <h2 class="mb-0" style={{fontSize: "clamp(1.5rem, 5vw, 3rem)",}}>
+              <h2 class="mb-0" style={{fontSize: "clamp(1.5rem, 5vw, 3rem)", textAlign: "center"}}>
                 <b>ECONOMIC AND SOCIAL DEVELOPMENT AMBASSADORS OF NIGERIA</b>
               </h2>
             </div>
