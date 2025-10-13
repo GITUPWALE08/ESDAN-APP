@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import images from "./images/gen_image";
-import Ma from "./images/noBGLogo.png";
 import noBG from "./images/ImprovedNoBg.png";
 
 
@@ -57,7 +56,7 @@ export default function App() {
           transition: "width 1s",
           overflowX: "hidden",
           position: "fixed",
-          height: "100%",
+          height: sidebarOpen ? "100%": "6%" ,
           top: 0,
           left: 0,
           zIndex: 1000,
@@ -157,7 +156,7 @@ export default function App() {
         
         {/* Sections */}
 
-        <section className="mb-5 container-fluid bg-success" 
+        <section className="mb-5 mt-2 container-fluid bg-success" 
           style={{
             display: "flex", 
             textAlign: "center",
@@ -166,12 +165,13 @@ export default function App() {
             color: "white",
             alignSelf: "center",
             zIndex: 1000,
+            paddingLeft: "0px",
             borderRadius: "20px"
           }}
         >
-          <div class="d-flex p-0" style={{height: "20vh"}}>
+          <div class="d-flex " style={{height: "20vh"}}>
             <div class="flex-shrink-0 ms-0 ps-0">
-              <img src={noBG} alt="ESDAN" class="h-100 w-auto d-block" style={{borderRadius: "20px"}}/>
+              <img src={noBG} alt="ESDAN" class="h-100 w-auto d-block" style={{borderRadius: "19px"}}/>
             </div>
 
             
@@ -181,30 +181,6 @@ export default function App() {
               </h2>
             </div>
           </div>
-
-          {/* <div className="ms-0 container py-0 " style={{ flex : 1, alignSelf: "start" }}>
-            <img
-              src = {noBG}
-              alt="Esdan Logo"
-              style={{
-                height: "20vh",
-                width: "auto",
-                alignSelf: "start",
-                alignItems: "start",
-                borderRadius: "20px",
-              }}
-            />
-          </div>
-
-          <div 
-            style={{
-               flex : 1,
-               alignSelf: "center", 
-               width: "35vw", 
-               marginLeft: "0px", 
-               marginRight: "20vw",
-               fontSize: "clamp(1.5rem, 5vw, 3rem)",
-            }}><h2><b>ECONOMIC AND SOCIAL DEVELOPMENT AMBASSADORS OF NIGERIA</b></h2> </div> */}
 
         </section>
 
@@ -270,12 +246,6 @@ export default function App() {
 
         <section id="mission" className="mb-5 container-fluid py-4">
           <h2>Missions and Vision</h2>
-
-          {/* <img
-            src={images.image1}
-            alt="Economic and Social Image of Africa and Nigeria"
-            className="mb-3 img-fluid rounded-3"
-          /> */}
           <p>
             <div className="mb-5 container-fluid py-4">
               <div className="row">
@@ -652,7 +622,6 @@ export default function App() {
         {/* Footer */}
         <footer className="border-top mt-5 bg-success container-fluid py-2" 
         style={{maxWidth: `calc(100vw - ${sidebarWidth()}px)`,
-                //margin: sidebarWidth(),
                 paddingLeft: "20px",
                 maxHeight: "25vh",
                 borderRadius: "3vh"
@@ -686,18 +655,6 @@ export default function App() {
                   }}
                 />Phone: +123 456 7890</p>
           <p>
-            {/* <img 
-                  src={images.Gmail} 
-                  alt="Economic and Social Image of Africa and Nigeria"
-                  className="mb-2 img-fluid card-img-top rounded-3"
-                   style={{
-                    height: "3vh",
-                    width: "auto",
-                    alignSelf: "center",
-                    alignItems: "center",
-                    borderRadius: "20px",
-                  }}
-                /> */}
                 Address: 123 Company St, City, Country</p>
         </footer>
       </div>
